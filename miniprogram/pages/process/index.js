@@ -39,7 +39,9 @@ page({
       qualityText: q.reduced && !q.impossible
         ? '超长音频，将自动使用 ' + q.kbps + 'kbps（约 ' + sizeMB + 'MB）'
         : '',
-      longWarning: song.durationSec > 600 ? '长音频处理时间较长，请保持小程序在前台' : '',
+      longWarning: song.durationSec > 600
+        ? '长音频（约 ' + Math.round(song.durationSec / 60) + ' 分钟）处理较久，请保持屏幕常亮且勿切出微信'
+        : '',
     })
 
     this.startRun()

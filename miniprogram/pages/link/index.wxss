@@ -1,32 +1,61 @@
+/* ============ 贴链接导入 —— 暖宣纸朱砂风格 ============ */
+
 .sec-title {
-  font-weight: 600;
-  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 1.06em;
+  font-weight: 700;
+  color: #2b2620;
+  margin-bottom: 18rpx;
+}
+.sec-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 10rpx;
+  background: #c8452c;
+  color: #fdf6ec;
+  font-size: 0.72em;
+  font-weight: 700;
 }
 
 .url-box {
   width: 100%;
   box-sizing: border-box;
-  min-height: 140rpx;
-  padding: 20rpx;
-  background: #f6f7f9;
-  border-radius: 16rpx;
+  min-height: 152rpx;
+  padding: 22rpx;
+  background: #faf5ea;
+  border: 2rpx solid #e3d7be;
+  border-radius: 18rpx;
   font-size: 1em;
-  line-height: 1.5;
+  color: #2b2620;
+  line-height: 1.55;
 }
 
 .url-ph {
-  color: #b0b4bc;
+  color: #a69a84;
 }
 
 .row {
   display: flex;
   gap: 16rpx;
-  margin: 16rpx 0;
+  margin: 18rpx 0 0;
 }
 
-.row-btn {
+.row .row-btn {
   flex: 1;
-  font-size: 0.9em;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.95em;
+  padding: 20rpx 16rpx;
+}
+
+.parsed-card {
+  background: linear-gradient(170deg, #fffdf8 0%, #faf2e2 100%);
 }
 
 .meta {
@@ -36,16 +65,18 @@
 }
 
 .cover {
-  width: 120rpx;
-  height: 120rpx;
-  border-radius: 16rpx;
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 18rpx;
   flex-shrink: 0;
-  margin-right: 20rpx;
+  margin-right: 22rpx;
   overflow: hidden;
+  border: 2rpx solid #e5d8be;
 }
 
 .cover-ph {
-  background: #f0faf4;
+  background: #fbeee9;
+  color: #c8452c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,7 +89,9 @@
 }
 
 .meta-title {
-  font-weight: 600;
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #2b2620;
   line-height: 1.4;
   margin-bottom: 8rpx;
 }
@@ -66,56 +99,96 @@
 .badge {
   display: inline-block;
   margin-top: 12rpx;
-  padding: 4rpx 14rpx;
-  font-size: 0.75em;
-  color: #06ad56;
-  background: #f0faf4;
+  padding: 4rpx 16rpx;
+  font-size: 0.76em;
+  font-weight: 600;
+  color: #246b4b;
+  background: #eaf4ee;
+  border: 2rpx solid #c4dfd0;
   border-radius: 999rpx;
 }
 
 /* 视频太长:选一段 */
 .slice-box {
   margin-bottom: 24rpx;
-  padding: 20rpx;
-  background: #fff8e6;
-  border-radius: 16rpx;
+  padding: 24rpx 20rpx;
+  background: #fdf5e4;
+  border: 2rpx solid #e8d2a6;
+  border-radius: 18rpx;
 }
 
 .slice-tip {
+  font-size: 0.92em;
+  color: #6b4e1b;
   line-height: 1.5;
-  white-space: pre-line;
+  text-align: center;
 }
 
 .slice-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 24rpx;
-  margin-top: 16rpx;
+  justify-content: space-between;
+  gap: 10rpx;
+  margin-top: 18rpx;
 }
 
-.slice-btn {
-  width: 88rpx;
-  height: 88rpx;
-  line-height: 84rpx;
+.slice-row .slice-btn {
+  flex: 0 0 68rpx;
+  width: 68rpx;
+  min-width: 68rpx;
+  max-width: 68rpx;
+  height: 68rpx;
+  line-height: 64rpx;
   padding: 0;
+  margin: 0;
   border-radius: 50%;
-  font-size: 1.2em;
-  color: #07c160;
-  background: #fff;
-  border: 2rpx solid #07c160;
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #c8452c;
+  background: #fffdf8;
+  border: 2rpx solid #d46b53;
 }
-
+.slice-row .slice-btn.small {
+  flex: 0 0 82rpx;
+  width: 82rpx;
+  min-width: 82rpx;
+  max-width: 82rpx;
+  height: 68rpx;
+  padding: 0;
+  border-radius: 999rpx;
+  font-size: 0.78em;
+  color: #5c5142;
+  border-color: #d6c8ad;
+}
+.slice-btn[disabled] {
+  opacity: 0.4;
+}
 .slice-btn::after {
   border: none;
 }
 
 .slice-main {
-  min-width: 260rpx;
+  flex: 1;
+  min-width: 0;
   text-align: center;
+  padding: 0 4rpx;
 }
 
 .slice-num {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.96em;
+  color: #2b2620;
   margin-bottom: 4rpx;
+  white-space: nowrap;
+}
+.slice-taken {
+  white-space: nowrap;
+}
+
+.tip-card {
+  background: #fbf6eb;
+}
+.tip-lines {
+  white-space: pre-line;
+  line-height: 1.75;
 }

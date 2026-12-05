@@ -1,18 +1,34 @@
+/* ============ 结果页 —— 暖宣纸印章「成」 + 松绿发送 ============ */
+
 .done-card {
   text-align: center;
-  padding: 60rpx 32rpx;
+  padding: 56rpx 32rpx 42rpx;
+  background: linear-gradient(170deg, #fcf6e9 0%, #f5ebd5 100%);
+  border: 2rpx solid #dfd0b2;
 }
-.done-icon { font-size: 110rpx; margin-bottom: 16rpx; }
-.done-title {
-  font-size: 1.35em;
+.done-seal {
+  width: 108rpx;
+  height: 108rpx;
+  line-height: 108rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(155deg, #2d7e58 0%, #1f6444 100%);
+  color: #fdf6ec;
+  font-size: 54rpx;
   font-weight: 700;
-  color: #07c160;
+  transform: rotate(-5deg);
+  box-shadow: 0 10rpx 24rpx rgba(36, 107, 75, 0.26);
+}
+.done-title {
+  font-size: 1.38em;
+  font-weight: 800;
+  color: #246b4b;
   margin-bottom: 12rpx;
 }
 .done-name {
-  font-size: 0.95em;
-  color: #8a8f98;
-  margin-bottom: 36rpx;
+  font-size: 0.92em;
+  color: #5c5142;
+  margin-bottom: 34rpx;
   word-break: break-all;
 }
 
@@ -20,45 +36,57 @@
   display: flex;
   align-items: center;
   gap: 24rpx;
-  background: #f7f7f7;
+  background: #fffdf8;
+  border: 2rpx solid #e4d8bf;
   border-radius: 24rpx;
-  padding: 28rpx;
+  padding: 24rpx 26rpx;
 }
 .play-btn {
   flex: none;
   width: 88rpx;
   height: 88rpx;
   border-radius: 50%;
-  background: #07c160;
-  color: #fff;
+  background: #c8452c;
+  color: #fdf6ec;
   font-size: 1.1em;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 6rpx 16rpx rgba(200, 69, 44, 0.22);
 }
 .track {
   flex: 1;
   height: 12rpx;
-  background: #e0e0e0;
+  background: #ebe1cd;
   border-radius: 6rpx;
   overflow: hidden;
   position: relative;
 }
 .track-fill {
   height: 100%;
-  background: #07c160;
+  background: #c8452c;
   border-radius: 6rpx;
 }
-.time { font-size: 0.85em; color: #8a8f98; }
+.time { font-size: 0.85em; color: #857966; }
+
+/* 「发回微信」保持松绿高识别（优先级覆盖 .page-root button.btn-primary） */
+.page-root button.send-btn,
+.send-btn {
+  background: linear-gradient(180deg, #288257 0%, #1d6945 100%);
+  box-shadow: 0 10rpx 22rpx rgba(36, 107, 75, 0.24);
+}
+.button-hover.send-btn {
+  background: linear-gradient(180deg, #216e49 0%, #185739 100%);
+}
 
 .tip-box {
-  background: #f0faf4;
-  border: 2rpx solid #b7e2ca;
+  background: #edf6f0;
+  border: 2rpx solid #bddccb;
   border-radius: 20rpx;
-  padding: 26rpx 32rpx;
+  padding: 26rpx 30rpx;
   margin-top: 24rpx;
-  font-size: 0.98em;
-  color: #1c5c3a;
+  font-size: 0.96em;
+  color: #1f5c3e;
   line-height: 1.8;
 }
 .bold { font-weight: 700; }

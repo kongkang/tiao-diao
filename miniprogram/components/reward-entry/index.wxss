@@ -7,7 +7,7 @@
 .reward-hint {
   margin-top: 56rpx;
   font-size: 0.85em;
-  color: #8a8f98;
+  color: #857966;
 }
 
 .reward-slot {

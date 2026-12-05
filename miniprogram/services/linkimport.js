@@ -21,8 +21,8 @@ const cloud = require('./cloud.js')
 const { createWriter } = require('./filewriter.js')
 
 const IMPORT_PREFIX = 'import-'
-const MAX_ATTEMPTS = 200          // 分块循环硬上限(防死循环;云端一块最多 720KB,够拉约 140MB)
-const STALL_LIMIT = 12            // 连续这么多次没有任何进展 → 先停下,让用户稍后续传
+const MAX_ATTEMPTS = 450          // 分块循环硬上限(防死循环;覆盖 30 分钟音频与慢速源重试)
+const STALL_LIMIT = 16            // 连续这么多次没有任何进展 → 先停下,让用户稍后续传
 const CALL_ERROR_LIMIT = 5        // 云调用本身连续失败这么多次 → 判定网络不行
 
 let partial = null   // 没提完的片段 { key, path, offset(已落盘), totalBytes, meta, ext }

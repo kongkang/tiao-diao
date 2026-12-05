@@ -28,5 +28,5 @@
     <text class="skip-text">跳过（不领奖励）</text>
   </view>
 
-  <view class="ad-tip">第 {{idx}} / {{total}} 个 · 正式版这里播放赞助商视频</view>
+  <view class="ad-tip">{{total > 1 ? '第 ' + idx + ' / ' + total + ' 个' : '仅需看这 1 个'}} · 正式版这里播放赞助商视频</view>
 </view>

@@ -3,7 +3,7 @@
 // 输入:{ ref, offset, startSec?, maxSec? }
 //   offset    客户端已经收到的成品字节数(0 起)
 //   startSec  从媒体的第几秒开始取(视频太长时用户选一段)
-//   maxSec    这一段最多取多长(默认 10 分钟,硬上限 15 分钟)
+//   maxSec    这一段最多取多长(默认 30 分钟,硬上限 30 分钟)
 // 输出:{ ok, chunkB64, nextOffset, totalBytes, ext, done, retry?, meta? }
 //   ext / meta 只在第一块(offset=0)返回;done = 成品已全部给完
 //   retry = true:这次预算内没读到新字节,客户端用同一个 offset 再来一次
@@ -31,17 +31,17 @@ const platforms = require('./platforms.js')
 const slicer = require('./slicer.js')
 const { PlanError } = require('./mp4box.js')
 
-// 单次调用总墙钟预算:默认 2600ms(适配函数超时 3s)。控制台把超时调大后,
-// 可设环境变量 FETCH_WALL_MS(如 9000)放大预算:单次读得更多,调用次数更少
-const CALL_WALL_MS = Math.min(15000, Math.max(2000, parseInt(process.env.FETCH_WALL_MS || '2600', 10) || 2600))
+// 单次调用总墙钟预算:默认 12000ms(函数超时已配 55s)。控制台可设环境变量
+// FETCH_WALL_MS 覆盖(最大 25000ms):提升 30 分钟长视频单次读取量,减少调用次数
+const CALL_WALL_MS = Math.min(25000, Math.max(2000, parseInt(process.env.FETCH_WALL_MS || '12000', 10) || 12000))
 // ⚠️ 微信云函数单次返回不能超过 1MB(-501000 response size exceeded 1048576 bytes,2026-11-25 云上实测)。
 // 二进制走 base64 会膨胀 4/3,所以单块上限 720KB → base64 约 0.94MB,留出 JSON 外层的余量。
 // (之前按 1.5MB 一块设计,本地直调函数入口测不出来 —— 没有这道网关限制;一到真机,
 //   视频一大、某一块拿满就必然失败。)
 const MAX_CHUNK_BYTES = 720 * 1024
-const CACHE_TTL_MS = 10 * 60 * 1000
-const DEFAULT_MAX_SEC = 600      // 一段最多 10 分钟:真机变调约 0.1 倍实时,再长手机吃不消
-const HARD_MAX_SEC = 900
+const CACHE_TTL_MS = 20 * 60 * 1000
+const DEFAULT_MAX_SEC = 1800     // 一段最多 30 分钟
+const HARD_MAX_SEC = 1800
 
 // ---------- 域名白名单(ref.platform 决定) ----------
 // bilibili 特例:官方常把音轨甩到 PCDN 边缘节点(域名不可预测),这些节点从云上大多连不通;

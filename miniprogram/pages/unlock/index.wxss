@@ -1,55 +1,70 @@
-/* 三档选择卡 */
+/* ============ 解锁页 —— 三档宣纸卡 + 朱砂选中态 ============ */
+
 .tier {
-  background: #fff;
-  border: 4rpx solid #e6e6e6;
-  border-radius: 24rpx;
+  background: #fffdf8;
+  border: 4rpx solid #e6dcc6;
+  border-radius: 26rpx;
   padding: 30rpx;
   margin-bottom: 22rpx;
   display: flex;
   align-items: flex-start;
   gap: 22rpx;
   position: relative;
+  box-shadow: 0 6rpx 18rpx rgba(92, 66, 28, 0.04);
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 .tier.sel {
-  border-color: #07c160;
-  background: #f4fcf7;
+  border-color: #c8452c;
+  background: #fdf3ef;
+  box-shadow: 0 10rpx 24rpx rgba(200, 69, 44, 0.10);
 }
 .tier-icon {
-  font-size: 54rpx;
-  line-height: 1.15;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 22rpx;
+  font-size: 46rpx;
+  line-height: 1;
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.tier-icon.free { background: #fbeee9; }
+.tier-icon.bal  { background: #fdf3e3; }
+.tier-icon.mon  { background: #eaf4ee; }
+
 .tier-main {
   flex: 1;
   min-width: 0;
-  padding-right: 44rpx;
+  padding-right: 48rpx;
 }
 .tier-title {
   font-size: 1.12em;
   font-weight: 700;
-  color: #222;
+  color: #2b2620;
   line-height: 1.35;
 }
 .tier-desc {
   font-size: 0.92em;
-  color: #666;
+  color: #5c5142;
   margin-top: 8rpx;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 .tier-link {
   font-size: 0.92em;
-  color: #07c160;
-  font-weight: 600;
+  color: #c8452c;
+  font-weight: 700;
   margin-top: 10rpx;
 }
 .tier-badge {
   display: inline-block;
   font-size: 0.7em;
-  font-weight: 500;
-  color: #07c160;
-  background: #e8f8ef;
+  font-weight: 600;
+  color: #246b4b;
+  background: #eaf4ee;
+  border: 2rpx solid #c4dfd0;
   border-radius: 999rpx;
-  padding: 2rpx 12rpx;
+  padding: 2rpx 14rpx;
   margin-left: 8rpx;
   vertical-align: 2rpx;
 }
@@ -57,18 +72,20 @@
   position: absolute;
   right: 24rpx;
   top: 24rpx;
-  width: 40rpx;
-  height: 40rpx;
+  width: 42rpx;
+  height: 42rpx;
   border-radius: 50%;
-  background: #07c160;
-  color: #fff;
+  background: #c8452c;
+  color: #fdf6ec;
   font-size: 24rpx;
-  line-height: 40rpx;
+  font-weight: 700;
+  line-height: 42rpx;
   text-align: center;
+  box-shadow: 0 4rpx 10rpx rgba(200, 69, 44, 0.28);
 }
 
 /* 底部按钮：只显示所选档位名，单行 */
 .convert-btn {
-  margin-top: 10rpx;
+  margin-top: 14rpx;
   white-space: nowrap;
 }
