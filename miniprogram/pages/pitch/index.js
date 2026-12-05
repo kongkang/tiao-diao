@@ -19,9 +19,9 @@ page({
     song: null,
     durationText: '',
     durationFloor: 0,      // 滑杆上限 = 整首歌秒数
-    semitones: 2,
-    semitonesDisplay: '+2',
-    pitchLabel: '升 2 个半音',
+    semitones: 0,
+    semitonesDisplay: '0',
+    pitchLabel: '原调',
     // 播放器状态：idle 未在播 | processing 正在调 | playing 播放中 | paused 已暂停
     playState: 'idle',
     statusText: '点 ▶ 先听 3 分钟',
@@ -44,7 +44,7 @@ page({
     // ⚠️ 只把界面要显示的字段放进 setData（song 里除名字/声道外还有 token 等，整塞无益）
     this.setData({ sliceText: song.sliceText || '' })
     this.applyDuration(song.durationSec)
-    this.updateSemitones(session.getSemitones() || 2, true)
+    this.updateSemitones(session.getSemitones() || 0, true)
     this.runVerify()
   },
 
