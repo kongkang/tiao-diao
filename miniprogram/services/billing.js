@@ -1,7 +1,7 @@
-// 计费引擎 —— 规则已定稿（2026-10-05），勿随意改：
-//   计费分钟 = max(1, round(秒/60))   四舍五入，最少 1 分钟（3:30 → 4）
-//   广告数   = ceil(分钟/3)           3:30 起 2 个；6:30 起 3 个
-//   金额     = 分钟 × 0.1 元          4 分 12 秒 → 4 分钟 → ¥0.4
+// 计费引擎 —— 规则已定稿（2026-10-05，2026-12-05 调整广告封顶）：
+//   计费分钟 = max(1, round(秒/60))                  四舍五入，最少 1 分钟（3:30 → 4）
+//   广告数   = min(AD_MAX_COUNT, ceil(分钟/3))       无论音频多长，统一只看 1 个广告
+//   金额     = 分钟 × 0.1 元                         4 分 12 秒 → 4 分钟 → ¥0.4
 //
 // 权益读取三层（2026-10-06 加本地层）：
 //   PAY_ENABLED=true  → 云函数 getEntitlement（订阅状态以服务器为准）
@@ -17,14 +17,15 @@ const ENT_KEY = 'td_local_entitlement'
 
 function calcBilling(durationSec) {
   const minutes = Math.max(1, Math.round(durationSec / 60))
-  const adCount = Math.ceil(minutes / config.AD_MINUTES_PER_UNIT)
+  const adCap = config.AD_MAX_COUNT > 0 ? config.AD_MAX_COUNT : 1
+  const adCount = Math.min(adCap, Math.max(1, Math.ceil(minutes / (config.AD_MINUTES_PER_UNIT || 3))))
   const priceFen = minutes * config.PRICE_PER_MIN_FEN
   return {
     minutes,
     adCount,
     priceFen,
     priceYuan: (priceFen / 100).toFixed(1).replace(/\.0$/, ''),
-    showMonthlyHint: adCount >= 2, // 要看 2 个以上视频时引导包月
+    showMonthlyHint: adCount >= 2 || minutes >= 6, // 较长音频或需多次解锁时引导包月
   }
 }
 

@@ -2,27 +2,28 @@
 
   <!-- 文件卡 -->
   <view class="card file-card">
-    <view class="file-icon">🎵</view>
+    <view class="file-icon">♪</view>
     <view class="file-info">
       <view class="file-name">{{song.name}}</view>
       <view class="text-sub text-small">时长 {{durationText}} ｜ {{song.channels > 1 ? '立体声' : '单声道'}}</view>
-      <view class="text-sub text-small" wx:if="{{sliceText}}">{{sliceText}}</view>
+      <view class="slice-tag" wx:if="{{sliceText}}">{{sliceText}}</view>
     </view>
   </view>
 
-  <!-- 调节器 -->
+  <!-- 调节器：戏曲票折暖纸卡片 -->
   <view class="card pitch-box">
+    <view class="pitch-frame"></view>
     <view class="pitch-row">
-      <button class="circle-btn" bindtap="onDown" disabled="{{verifyState !== 'ok'}}">－</button>
+      <button class="circle-btn down-btn" bindtap="onDown" disabled="{{verifyState !== 'ok'}}">－</button>
       <view class="pitch-stat">
-        <view class="pitch-num {{semitones < 0 ? 'down' : ''}}">{{semitonesDisplay}}</view>
+        <view class="pitch-num {{semitones < 0 ? 'down' : (semitones > 0 ? 'up' : '')}}">{{semitonesDisplay}}</view>
         <view class="pitch-label">{{pitchLabel}}</view>
       </view>
-      <button class="circle-btn" bindtap="onUp" disabled="{{verifyState !== 'ok'}}">＋</button>
+      <button class="circle-btn up-btn" bindtap="onUp" disabled="{{verifyState !== 'ok'}}">＋</button>
     </view>
     <view class="pitch-hint">
-      觉得伴奏<text class="bold">太低</text>、唱不上去 → 点 ＋ 升高\n
-      觉得伴奏<text class="bold">太高</text>、够不着 → 点 － 降低
+      <view>觉得伴奏<text class="bold up-txt">太低</text>、唱不上去 → 点 <text class="bold up-txt">＋</text> 升高</view>
+      <view>觉得伴奏<text class="bold down-txt">太高</text>、够不着 → 点 <text class="bold down-txt">－</text> 降低</view>
     </view>
   </view>
 
@@ -36,7 +37,7 @@
       </button>
       <view class="player-body">
         <slider class="player-slider" min="0" max="{{durationFloor}}" step="1" value="{{previewStart}}"
-          activeColor="#07c160" backgroundColor="#eef0f3" block-size="16" block-color="#07c160"
+          activeColor="#c8452c" backgroundColor="#e8decb" block-size="16" block-color="#c8452c"
           disabled="{{verifyState !== 'ok'}}" bindchange="onSeek" bindchanging="onSeeking" />
         <view class="player-time">
           <text>{{playTimeText}}</text>

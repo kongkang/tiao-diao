@@ -1,26 +1,29 @@
+/* ============ 首页 —— 戏曲票折 + 暖宣纸朱砂印 ============ */
+
 /* ---- 登录入口：吸在主卡右上角，不单独占行 ---- */
 .me-entry {
   position: absolute;
-  top: 20rpx;
-  right: 20rpx;
-  z-index: 2;
+  top: 24rpx;
+  right: 24rpx;
+  z-index: 3;
   display: flex;
   align-items: center;
-  gap: 12rpx;
+  gap: 10rpx;
   padding: 6rpx 18rpx 6rpx 6rpx;
-  background: #f4f6f8;
+  background: rgba(255, 253, 248, 0.92);
+  border: 2rpx solid #e2d5ba;
   border-radius: 999rpx;
-  box-shadow: 0 4rpx 14rpx rgba(0, 0, 0, 0.10);
+  box-shadow: 0 6rpx 16rpx rgba(92, 66, 28, 0.10);
 }
 /* 外层裁圆 + overflow:hidden：真机直接给 image 打 border-radius 边框会变形 */
 .me-avatar {
-  width: 68rpx;
-  height: 68rpx;
+  width: 64rpx;
+  height: 64rpx;
   border-radius: 50%;
   overflow: hidden;
-  border: 4rpx solid #fff;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
-  background: #ececec;
+  border: 3rpx solid #fff;
+  box-shadow: 0 4rpx 10rpx rgba(92, 66, 28, 0.14);
+  background: #ece3d0;
   box-sizing: border-box;
 }
 .me-avatar-img {
@@ -32,51 +35,134 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34rpx;
+  font-size: 32rpx;
 }
 .me-label {
-  color: #5b6470;
+  color: #5c5142;
   font-size: 0.85em;
+  font-weight: 600;
 }
 
+/* ---- 主票折卡 ---- */
 .hero {
   position: relative;
   text-align: center;
-  padding: 56rpx 32rpx 48rpx;
+  padding: 64rpx 30rpx 44rpx;
+  background: linear-gradient(168deg, #fcf6e9 0%, #f3e8d2 100%);
+  border: 2rpx solid #dfd0b2;
+  overflow: hidden;
 }
+/* 双层票折细线框 */
+.hero-frame {
+  position: absolute;
+  left: 14rpx;
+  right: 14rpx;
+  top: 14rpx;
+  bottom: 14rpx;
+  border: 2rpx solid rgba(200, 69, 44, 0.18);
+  border-radius: 18rpx;
+  pointer-events: none;
+}
+
 .hero-icon {
-  font-size: 96rpx;
-  line-height: 1;
-  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22rpx;
+}
+.hero-seal {
+  width: 112rpx;
+  height: 112rpx;
+  line-height: 112rpx;
+  text-align: center;
+  background: linear-gradient(155deg, #d34d33 0%, #b83a22 100%);
+  color: #fdf6ec;
+  font-size: 56rpx;
+  font-weight: 700;
+  border-radius: 24rpx;
+  transform: rotate(6deg);
+  box-shadow: 0 12rpx 26rpx rgba(200, 69, 44, 0.28);
+  border: 3rpx solid rgba(253, 246, 236, 0.45);
+}
+.hero-title {
+  position: relative;
+  z-index: 2;
+  font-size: 1.45em;
+  font-weight: 800;
+  color: #2b2620;
+  letter-spacing: 0.08em;
 }
 .hero-text {
-  font-size: 1.05em;
-  color: #333;
-  margin-bottom: 40rpx;
-  white-space: pre-line;
+  position: relative;
+  z-index: 2;
+  font-size: 0.98em;
+  color: #5c5142;
+  margin-top: 8rpx;
+  margin-bottom: 34rpx;
+}
+.hero .btn-primary,
+.hero .link-btn {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+.link-btn {
+  padding: 22rpx 28rpx;
+  line-height: 1.45;
+}
+.link-sub {
+  font-size: 0.72em;
+  font-weight: 400;
+  color: #8c5a4a;
+  margin-top: 6rpx;
 }
 
+/* ---- 卡片标题 + 小方印 ---- */
 .card-title {
-  font-size: 1.05em;
-  font-weight: 600;
-  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 1.06em;
+  font-weight: 700;
+  color: #2b2620;
+  margin-bottom: 18rpx;
+}
+.title-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 10rpx;
+  background: #c8452c;
+  color: #fdf6ec;
+  font-size: 0.72em;
+  font-weight: 700;
 }
 
+/* ---- 三步引导 ---- */
 .guide-item {
   display: flex;
   gap: 20rpx;
   align-items: flex-start;
-  padding: 16rpx 0;
+  padding: 14rpx 0;
   font-size: 1em;
   line-height: 1.6;
+  color: #2b2620;
 }
 .guide-num {
   flex: none;
-  width: 44rpx;
-  height: 44rpx;
+  width: 46rpx;
+  height: 46rpx;
   border-radius: 50%;
-  background: #07c160;
-  color: #fff;
+  background: #fbeee9;
+  border: 2rpx solid #e3a79a;
+  color: #c8452c;
+  font-weight: 700;
   font-size: 0.9em;
   display: flex;
   align-items: center;
@@ -87,23 +173,30 @@
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
+  gap: 14rpx;
 }
 .tag {
-  background: #f0f0f0;
-  color: #666;
-  border-radius: 10rpx;
-  padding: 6rpx 20rpx;
+  background: #f5eedf;
+  color: #5c5142;
+  border: 2rpx solid #e4d8bf;
+  border-radius: 12rpx;
+  padding: 6rpx 22rpx;
   font-size: 0.85em;
+  font-weight: 600;
+}
+.format-note {
+  margin-top: 18rpx;
+  white-space: pre-line;
+  line-height: 1.65;
 }
 
 .beta-note {
-  background: #f0faf4;
-  border: 2rpx solid #b7e2ca;
+  background: #edf6f0;
+  border: 2rpx solid #b7dac4;
   border-radius: 20rpx;
   padding: 22rpx 28rpx;
   font-size: 0.95em;
-  color: #1c5c3a;
+  color: #246b4b;
   text-align: center;
 }
 
@@ -114,22 +207,34 @@
   align-items: center;
   gap: 20rpx;
   padding: 16rpx 0;
-  border-bottom: 2rpx solid #f0f0f0;
+  border-bottom: 2rpx dashed #efe7d6;
 }
 .his-item:last-child { border-bottom: none; }
 .his-main { flex: 1; min-width: 0; }
 .his-name {
   font-size: 1em;
+  color: #2b2620;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.his-pitch {
+  display: inline-block;
+  margin-top: 6rpx;
+  font-size: 0.78em;
+  color: #5c5142;
+  background: #f3ece0;
+  border-radius: 10rpx;
+  padding: 4rpx 14rpx;
+}
+.his-pitch.up   { color: #c8452c; background: #fbeee9; }
+.his-pitch.down { color: #246b4b; background: #eaf4ee; }
 
 /* ---- 管理员入口 ---- */
 .admin-entry {
-  margin-top: 32rpx;
+  margin-top: 28rpx;
   text-align: center;
   font-size: 0.85em;
-  color: #8a8f98;
+  color: #8f836e;
   padding: 20rpx;
 }

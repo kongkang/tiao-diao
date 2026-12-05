@@ -96,6 +96,20 @@ page({
     this.setData({ slice: this.makeSlice(p.durationSec, this.data.slice.startMin - 1) })
   },
 
+  onSliceUp5() {
+    if (!this.data.slice || this.data.importing) return
+    const p = this.data.parsed
+    if (this.data.slice.startMin >= this.data.slice.maxStartMin) return
+    this.setData({ slice: this.makeSlice(p.durationSec, this.data.slice.startMin + 5) })
+  },
+
+  onSliceDown5() {
+    if (!this.data.slice || this.data.importing) return
+    const p = this.data.parsed
+    if (this.data.slice.startMin <= 0) return
+    this.setData({ slice: this.makeSlice(p.durationSec, this.data.slice.startMin - 5) })
+  },
+
   showProgress(pr) {
     const title = pr.totalBytes > 0
       ? '正在提取音频 ' + Math.min(99, Math.round((pr.bytes / pr.totalBytes) * 100)) + '%'

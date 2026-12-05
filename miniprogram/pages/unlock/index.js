@@ -16,6 +16,7 @@ page({
     billing: null,
     entitlement: { free: true, monthly: false, minutes: 0, monthlyDaysLeft: 0 },
     selected: 'free',          // free | balance | monthly
+    adMode: false,             // 广告或演示广告开启时为 true
     confirmText: '限时免费',
     rechargePriceText: '1',    // 60 分钟档价格（元）
     rechargeMinutes: 60,
@@ -33,12 +34,16 @@ page({
     const p60 = config.PRODUCTS.find(p => p.id === 'pkg_60') || { price: 100, minutes: 60 }
     const pMonth = config.PRODUCTS.find(p => p.id === 'pkg_month') || { price: 990 }
 
+    const adMode = !!(config.AD_ENABLED || ad.isSimEnabled())
+    const freeLabel = adMode ? '看视频下载' : '限时免费'
     // ⚠️ 同上：setData 只放显示字段，PCM 大数据留在 session（真机白屏根因）
     this.setData({
       song: { name: song.name },
       durationText: fmtDurationChinese(song.durationSec),
       pitchLabel: fmtPitchLabel(semitones),
       billing: b,
+      adMode,
+      confirmText: freeLabel,
       rechargePriceText: String(p60.price / 100),
       rechargeMinutes: p60.minutes,
       monthlyPriceText: String(pMonth.price / 100),
@@ -75,21 +80,25 @@ page({
       : { free: true, monthly: false, minutes: 0, monthlyDaysLeft: 0 }
     const ent = await billing.getEntitlement().catch(() => fallback)
 
+    const adMode = !!(config.AD_ENABLED || ad.isSimEnabled())
+    const labels = Object.assign({}, LABELS, { free: adMode ? '看视频下载' : '限时免费' })
     let selected = 'free'
     if (!ent.free && ent.monthly) selected = 'monthly'
     else if (!ent.free && (ent.minutes || 0) > 0) selected = 'balance'
 
     this.setData({
       entitlement: ent,
+      adMode,
       selected: selected,
-      confirmText: LABELS[selected],
+      confirmText: labels[selected],
     })
   },
 
   onPick(e) {
     const selected = e.currentTarget.dataset.v
     if (!LABELS[selected]) return
-    this.setData({ selected: selected, confirmText: LABELS[selected] })
+    const label = selected === 'free' && this.data.adMode ? '看视频下载' : LABELS[selected]
+    this.setData({ selected: selected, confirmText: label })
   },
 
   onGoRecharge() {

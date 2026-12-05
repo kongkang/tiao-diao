@@ -1,29 +1,63 @@
+/* ============ 处理页 —— 朱砂鎏金进度 ============ */
+
 .process-card {
   text-align: center;
-  padding: 80rpx 40rpx;
+  padding: 64rpx 36rpx;
+  background: linear-gradient(170deg, #fcf6e9 0%, #f5ebd5 100%);
+  border: 2rpx solid #dfd0b2;
+}
+.process-seal {
+  width: 84rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 20rpx;
+  background: #c8452c;
+  color: #fdf6ec;
+  font-size: 42rpx;
+  font-weight: 700;
+  transform: rotate(6deg);
+  box-shadow: 0 8rpx 20rpx rgba(200, 69, 44, 0.25);
 }
 .percent {
-  font-size: 3.2em;
-  font-weight: 700;
-  color: #07c160;
-  margin-bottom: 32rpx;
+  font-size: 3.1em;
+  font-weight: 800;
+  color: #c8452c;
+  margin-bottom: 28rpx;
+  line-height: 1.1;
 }
 .pbar {
   width: 100%;
-  height: 20rpx;
-  background: #f0f0f0;
-  border-radius: 10rpx;
+  height: 22rpx;
+  background: #ebe1cd;
+  border-radius: 11rpx;
   overflow: hidden;
   margin-bottom: 28rpx;
 }
 .pbar-fill {
   height: 100%;
-  background: #07c160;
-  border-radius: 10rpx;
+  background: linear-gradient(90deg, #d99a38 0%, #c8452c 100%);
+  border-radius: 11rpx;
   transition: width .3s ease;
 }
 .process-title {
   font-size: 1.15em;
-  font-weight: 600;
-  margin-bottom: 8rpx;
+  font-weight: 700;
+  color: #2b2620;
+  margin-bottom: 10rpx;
+}
+.warn-pill {
+  margin-top: 22rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 16rpx;
+  background: #fdf5e4;
+  border: 2rpx solid #e8d2a6;
+  color: #7d5316;
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+.quality-pill {
+  margin-top: 14rpx;
+  font-size: 0.84em;
+  color: #857966;
 }

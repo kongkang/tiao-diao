@@ -10,13 +10,14 @@
   word-break: break-all;
 }
 
-.ok { color: #07c160; font-weight: 600; }
+.ok { color: #246b4b; font-weight: 700; }
 
 .tip {
   margin-top: 20rpx;
   padding: 16rpx 20rpx;
-  background: #f7f7f7;
-  border-radius: 12rpx;
+  background: #faf5ea;
+  border: 2rpx solid #ebe1cd;
+  border-radius: 14rpx;
   line-height: 1.6;
 }
 
@@ -29,20 +30,21 @@
 .sim-btn {
   flex: 1 1 40%;
   margin: 0;
-  background: #fff;
-  color: #07c160;
-  border: 2rpx solid #07c160;
+  background: #fcf7eb;
+  color: #b83a22;
+  border: 2rpx solid #d46b53;
   border-radius: 16rpx;
   padding: 18rpx 12rpx;
   font-size: 0.95em;
   line-height: 1.4;
 }
 .sim-btn::after { border: none; }
-.button-hover.sim-btn { background: #f0faf4; }
-/* 开启态（广告演示）：实心绿，一眼可辨 */
+.button-hover.sim-btn { background: #f8ebe4; }
+/* 开启态（广告演示）：朱砂实心，一眼可辨 */
 .sim-btn-on {
-  background: #07c160;
-  color: #fff;
+  background: #c8452c;
+  color: #fdf6ec;
+  border-color: #c8452c;
   flex-basis: 100%;
 }
 
@@ -52,7 +54,7 @@
   align-items: center;
   gap: 20rpx;
   padding: 18rpx 0;
-  border-bottom: 2rpx solid #f0f0f0;
+  border-bottom: 2rpx dashed #efe7d6;
 }
 .his-item:last-of-type { border-bottom: none; }
 .his-main { flex: 1; min-width: 0; }

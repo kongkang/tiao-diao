@@ -4,7 +4,7 @@
 
     <!-- 输入卡 -->
     <view class="card">
-      <view class="sec-title">把歌的分享链接贴进来</view>
+      <view class="sec-title"><text class="sec-seal">链</text> 把歌的分享链接贴进来</view>
       <textarea
         class="url-box"
         value="{{urlText}}"
@@ -16,7 +16,7 @@
       ></textarea>
       <view class="row">
         <button class="btn-plain row-btn" bindtap="onPaste">粘贴</button>
-        <button class="btn-plain row-btn" bindtap="onClear">清空</button>
+        <button class="btn-gray row-btn" bindtap="onClear">清空</button>
       </view>
       <button class="btn-primary" disabled="{{parsing}}" bindtap="onParse">
         {{parsing ? '正在解析…' : '开始解析'}}
@@ -24,7 +24,7 @@
     </view>
 
     <!-- 解析结果卡 -->
-    <view class="card" wx:if="{{parsed}}">
+    <view class="card parsed-card" wx:if="{{parsed}}">
       <view class="meta">
         <image wx:if="{{parsed.cover}}" class="cover" src="{{parsed.cover}}" mode="aspectFill"/>
         <view wx:else class="cover cover-ph">🎵</view>
@@ -33,22 +33,24 @@
           <view class="text-sub text-small">
             来自{{parsed.platformName}}<text wx:if="{{parsed.durationText}}"> · {{parsed.durationText}}</text>
           </view>
-          <view class="badge">自动提取成音频</view>
+          <view class="badge">云端只取音轨 · 省流快速</view>
         </view>
       </view>
 
-      <!-- 视频太长:选从第几分钟开始,只取一段 -->
+      <!-- 视频太长:选从第几分钟开始,只取一段（最长 30 分钟） -->
       <view class="slice-box" wx:if="{{slice}}">
         <view class="slice-tip">
-          这个视频有 {{parsed.durationText}}，太长了。\n手机一次只能调 {{slice.maxMin}} 分钟，选一段：
+          这个视频共 {{parsed.durationText}}，单次最长可提取 {{slice.maxMin}} 分钟，请选起点：
         </view>
         <view class="slice-row">
+          <button class="slice-btn small" bindtap="onSliceDown5" disabled="{{importing || slice.startMin <= 0}}">-5分</button>
           <button class="slice-btn" bindtap="onSliceDown" disabled="{{importing || slice.startMin <= 0}}">－</button>
           <view class="slice-main">
-            <view class="slice-num">从第 {{slice.fromMin}} 分钟开始</view>
-            <view class="text-sub text-small">取 {{slice.takenText}}</view>
+            <view class="slice-num">从第 {{slice.fromMin}} 分钟起</view>
+            <view class="text-sub text-small slice-taken">取 {{slice.takenText}}</view>
           </view>
           <button class="slice-btn" bindtap="onSliceUp" disabled="{{importing || slice.startMin >= slice.maxStartMin}}">＋</button>
+          <button class="slice-btn small" bindtap="onSliceUp5" disabled="{{importing || slice.startMin >= slice.maxStartMin}}">+5分</button>
         </view>
       </view>
 
@@ -56,14 +58,14 @@
         {{importing ? '正在提取…' : (slice ? '提取这一段，去试听' : '提取音频，去试听')}}
       </button>
       <view class="text-sub text-small" style="margin-top:16rpx;text-align:center;">
-        视频链接也一样，只取里面的声音
+        视频链接也只下载里面的声音，不会占用视频流量
       </view>
     </view>
 
     <!-- 说明卡 -->
-    <view class="card">
-      <view class="text-sub text-small">
-        解析和试听免费。\n下载要花额度：看个视频，或用分钟数，和从微信选歌一个价。\n提取好的音频只有你自己能看到。
+    <view class="card tip-card">
+      <view class="text-sub text-small tip-lines">
+        解析和试听都免费。\n单段最长支持提取 30 分钟，下载按分钟或看 1 个视频即可解锁。\n提取好的音频只保存在你自己手机里。
       </view>
     </view>
 

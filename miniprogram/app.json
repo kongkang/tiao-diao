@@ -13,10 +13,10 @@
   ],
   "workers": "workers",
   "window": {
-    "navigationBarBackgroundColor": "#F7F7F7",
+    "navigationBarBackgroundColor": "#F5EFE2",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "把歌调高调低",
-    "backgroundColor": "#F7F7F7"
+    "navigationBarTitleText": "音乐转调",
+    "backgroundColor": "#F5EFE2"
   },
   "sitemapLocation": "sitemap.json",
   "style": "v2"

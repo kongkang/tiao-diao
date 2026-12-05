@@ -9,16 +9,17 @@
 
   <!-- 三档：免费 / 额度 / 包月 -->
   <view class="tier {{selected === 'free' ? 'sel' : ''}}" data-v="free" bindtap="onPick">
-    <view class="tier-icon">📺</view>
+    <view class="tier-icon free">{{adMode ? '🎬' : '🎁'}}</view>
     <view class="tier-main">
-      <view class="tier-title">限时免费</view>
-      <view class="tier-desc">感谢您关注 亢铨宝 视频号</view>
+      <view class="tier-title">{{adMode ? '看视频免费转' : '限时免费'}}</view>
+      <view class="tier-desc" wx:if="{{adMode}}">看 {{billing.adCount}} 个视频即可下载（不限时长）</view>
+      <view class="tier-desc" wx:else>感谢您关注 亢铨宝 视频号</view>
     </view>
     <view class="tier-check" wx:if="{{selected === 'free'}}">✓</view>
   </view>
 
   <view class="tier {{selected === 'balance' ? 'sel' : ''}}" data-v="balance" bindtap="onPick">
-    <view class="tier-icon">⏱</view>
+    <view class="tier-icon bal">⏱</view>
     <view class="tier-main">
       <view class="tier-title">额度下载</view>
       <view class="tier-desc">当前余额 {{entitlement.minutes}} 分钟，本次消耗 {{billing.minutes}} 分钟</view>
@@ -28,13 +29,12 @@
   </view>
 
   <view class="tier {{selected === 'monthly' ? 'sel' : ''}}" data-v="monthly" bindtap="onPick">
-    <view class="tier-icon">🎫</view>
+    <view class="tier-icon mon">🎫</view>
     <view class="tier-main">
       <view class="tier-title">包月下载
         <text class="tier-badge" wx:if="{{entitlement.monthly}}">已开通 · 剩 {{entitlement.monthlyDaysLeft}} 天</text>
       </view>
-      <view class="tier-desc">30 天无限量</view>
-      <view class="tier-desc">不用看视频，不用算分钟数</view>
+      <view class="tier-desc">30 天无限量，不用看视频，不用算分钟数</view>
       <view class="tier-link" wx:if="{{!entitlement.monthly}}" catchtap="onGoMonthly">¥{{monthlyPriceText}} 开通 ›</view>
     </view>
     <view class="tier-check" wx:if="{{selected === 'monthly'}}">✓</view>

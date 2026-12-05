@@ -16,7 +16,7 @@ const { planAudioSlice, prefixSums } = require('./mp4slice.js')
 const fmp4 = require('./fmp4slice.js')
 
 const HEAD_BYTES = 256 * 1024
-const MAX_MOOV_BYTES = 16 * 1024 * 1024
+const MAX_MOOV_BYTES = 24 * 1024 * 1024
 const WIN_BEFORE = 768 * 1024   // 找分片边界:估算位置之前读这么多
 const WIN_AFTER = 384 * 1024    // 之后读这么多
 const SPAN_BYTES = 16 * 1024 * 1024       // 一批最多顺序读多少源文件(音频占比约 10% → 出 1.5MB 成品)

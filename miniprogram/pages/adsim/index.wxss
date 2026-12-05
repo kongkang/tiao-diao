@@ -133,17 +133,18 @@
 .btn-reward {
   margin-top: 56rpx;
   width: 560rpx;
-  background: #07c160;
-  color: #fff;
+  background: linear-gradient(180deg, #d24d33 0%, #b83a22 100%);
+  color: #fdf6ec;
   border: none;
   border-radius: 24rpx;
   padding: 28rpx 0;
   font-size: 1.15em;
   font-weight: 600;
   line-height: 1.4;
+  box-shadow: 0 10rpx 24rpx rgba(200, 69, 44, 0.35);
 }
 .btn-reward::after { border: none; }
-.button-hover.btn-reward { background: #06ad56; }
+.button-hover.btn-reward { background: #b83a22; }
 
 .skip-row { margin-top: 56rpx; padding: 20rpx 40rpx; }
 .skip-text { color: rgba(232, 217, 189, 0.55); font-size: 0.95em; text-decoration: underline; }

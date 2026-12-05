@@ -86,7 +86,7 @@
   width: 56rpx;
   height: 56rpx;
   border-radius: 50%;
-  background: #07c160;
+  background: #c8452c;
   color: #fff;
   font-size: 36rpx;
   font-weight: 700;
@@ -112,17 +112,18 @@
 /* 大号登录按钮：给老年人明确的点击目标（与头像二选一，都能登录） */
 .login-btn {
   margin-top: 22rpx;
-  background: #07c160;
-  color: #fff;
+  background: linear-gradient(180deg, #d24d33 0%, #b83a22 100%);
+  color: #fdf6ec;
   border: none;
   border-radius: 999rpx;
   padding: 22rpx 88rpx;
   font-size: 1.2em;
   font-weight: 600;
   line-height: 1.4;
+  box-shadow: 0 8rpx 20rpx rgba(200, 69, 44, 0.24);
 }
 .login-btn::after { border: none; }
-.button-hover.login-btn { background: #06ad56; }
+.button-hover.login-btn { background: #b83a22; }
 
 /* 改称呼输入 */
 .nick-row {
@@ -145,8 +146,8 @@
 }
 .nick-save {
   flex: none;
-  background: #07c160;
-  color: #fff;
+  background: #c8452c;
+  color: #fdf6ec;
   border: none;
   border-radius: 18rpx;
   padding: 0 36rpx;
@@ -158,14 +159,15 @@
 
 /* ---- 权益卡：大图标 + 大数字 ---- */
 .ent-card {
-  background: #fff;
-  border-radius: 24rpx;
+  background: #fffdf8;
+  border: 2rpx solid #e8dec8;
+  border-radius: 26rpx;
   padding: 34rpx 32rpx;
   margin-bottom: 24rpx;
   display: flex;
   align-items: center;
   gap: 26rpx;
-  box-shadow: 0 4rpx 16rpx rgba(90, 66, 20, 0.05);
+  box-shadow: 0 8rpx 26rpx rgba(92, 66, 28, 0.06);
 }
 .ent-icon {
   flex: none;
@@ -178,7 +180,7 @@
   font-size: 60rpx;
 }
 .ent-icon.gift  { background: #fbeee9; }
-.ent-icon.ticket { background: #e8f8ee; }
+.ent-icon.ticket { background: #eaf4ee; }
 .ent-icon.clock { background: #fdf3e3; }
 
 .ent-main { flex: 1; min-width: 0; }
@@ -188,23 +190,23 @@
   color: #2b2620;
   line-height: 1.2;
 }
-.ent-big.green { color: #07c160; }
-.ent-big.amber { color: #e8890c; }
+.ent-big.green { color: #246b4b; }
+.ent-big.amber { color: #b8741e; }
 .ent-unit { font-size: 0.55em; font-weight: 600; }
-.ent-sub { font-size: 0.9em; color: #9a917d; margin-top: 6rpx; }
+.ent-sub { font-size: 0.9em; color: #857966; margin-top: 6rpx; }
 .ent-bar {
   margin-top: 14rpx;
   height: 12rpx;
   border-radius: 8rpx;
-  background: #eef3ec;
+  background: #ebe4d4;
   overflow: hidden;
 }
-.ent-bar-in { height: 100%; border-radius: 8rpx; background: #07c160; }
+.ent-bar-in { height: 100%; border-radius: 8rpx; background: #246b4b; }
 /* 右侧「充值/续费」胶囊：整卡可点，这个是给老年用户的明确可点标识 */
 .ent-go {
   flex: none;
-  background: #07c160;
-  color: #fff;
+  background: #c8452c;
+  color: #fdf6ec;
   font-size: 0.9em;
   font-weight: 600;
   border-radius: 999rpx;
@@ -232,8 +234,8 @@
   width: 64rpx;
   height: 64rpx;
   border-radius: 50%;
-  background: #f0faf4;
-  color: #07c160;
+  background: #fbeee9;
+  color: #c8452c;
   font-size: 34rpx;
   display: flex;
   align-items: center;
@@ -251,13 +253,13 @@
   display: inline-block;
   margin-top: 8rpx;
   font-size: 0.8em;
-  color: #8a8f98;
-  background: #f4f4f4;
+  color: #5c5142;
+  background: #f3ece0;
   border-radius: 10rpx;
   padding: 4rpx 16rpx;
 }
 .song-pitch.up   { color: #c8452c; background: #fbeee9; }
-.song-pitch.down { color: #2f6db8; background: #eaf2fb; }
+.song-pitch.down { color: #246b4b; background: #eaf4ee; }
 .song-time { flex: none; font-size: 0.8em; color: #b3ab97; }
 
 .his-foot {
@@ -277,11 +279,12 @@
 
 /* ---- 管理入口（仅管理员） ---- */
 .admin-row {
-  background: #fff;
-  border-radius: 24rpx;
+  background: #fffdf8;
+  border: 2rpx solid #e8dec8;
+  border-radius: 26rpx;
   padding: 30rpx 32rpx;
   margin-bottom: 24rpx;
-  color: #5b6470;
+  color: #5c5142;
   font-size: 1em;
   display: flex;
   align-items: center;
